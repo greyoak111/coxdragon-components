@@ -2,7 +2,7 @@
 //   node tools/ci-selftest.mjs [--report audit.md]
 //
 // 前提：tools/audit.mjs 刚跑过（work/audit/targets.json 记着审了哪些、包在哪）。要 sudo 和 docker ——
-// 工具包得解到 /data/data/cc.codroid：和设备上同一个路径，二进制里写死的前缀才对得上。
+// 工具包得解到 /data/data/cox.dragon：和设备上同一个路径，二进制里写死的前缀才对得上。
 // 每个组件：从「底座 + 跑过首次运行」的快照恢复 → 解依赖组件和本组件 → 按顺序跑各自的 first-run → 跑 selftest。
 // 环境和 App 里 Claude 的 Bash 工具一致（PREFIX/HOME/TMPDIR/PATH + termux-exec），只是没有 GPU、屏幕和 Shizuku：
 // 要这些的组件跳过，留给真机。selftest 失败算 ❌（CI 标红）。
@@ -15,7 +15,7 @@ const args = process.argv.slice(2);
 const opt = (k) => { const i = args.indexOf("--" + k); return i >= 0 ? args[i + 1] : undefined; };
 const WORK = path.resolve(process.env.WORK || path.join(ROOT, "work"));
 const IMAGE = process.env.TERMUX_DOCKER_IMAGE || "termux/termux-docker:aarch64";
-const LIVE = "/data/data/cc.codroid", SNAP = "/opt/cc-base", USR = `${LIVE}/files/usr`;
+const LIVE = "/data/data/cox.dragon", SNAP = "/opt/cc-base", USR = `${LIVE}/files/usr`;
 const ST = path.join(WORK, "selftest");
 fs.mkdirSync(ST, { recursive: true });
 
@@ -51,7 +51,7 @@ const todo = targets.filter((t) => {
 let fails = 0;
 if (todo.length) {
   // 底座：解到真路径 → 容器里跑一遍首次运行 → 存快照（每个组件从快照恢复，互不影响）
-  const tag = bases()[0].tag, gz = path.join(WORK, "base-gz", tag, `devkit-cc.codroid.tar.gz`);   // 不放 work/bases：那里进缓存，600 多 MB 不值得（下载只要几秒）
+  const tag = bases()[0].tag, gz = path.join(WORK, "base-gz", tag, `devkit-cox.dragon.tar.gz`);   // 不放 work/bases：那里进缓存，600 多 MB 不值得（下载只要几秒）
   if (!fs.existsSync(gz)) { fs.mkdirSync(path.dirname(gz), { recursive: true }); execFileSync("gh", ["release", "download", tag, "-R", APP_REPO, "-p", path.basename(gz), "-O", gz], { stdio: "inherit" }); }
   console.log(`底座 ${tag}：解包、首次运行`);
   sudo("rm", "-rf", LIVE, SNAP);

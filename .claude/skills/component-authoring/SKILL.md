@@ -1,9 +1,9 @@
 ---
 name: component-authoring
-description: 给 cccodroid 组件市场写新组件或改已有组件（recipes/<id>/ 下的 recipe.json、包装脚本、skill）时使用。动手前先读完：里面是 CI 会拦的硬规则，和 CI 拦不住、但评审一定会退回的规矩。
+description: 给 coxdragon 组件市场写新组件或改已有组件（recipes/<id>/ 下的 recipe.json、包装脚本、skill）时使用。动手前先读完：里面是 CI 会拦的硬规则，和 CI 拦不住、但评审一定会退回的规矩。
 ---
 
-# 写一个 cccodroid 组件
+# 写一个 coxdragon 组件
 
 组件 = `recipes/<id>/`：`recipe.json` + `skill/SKILL.md` + 可选的包装脚本。字段的完整说明见
 [`docs/recipe.md`](../../../docs/recipe.md)，这里不重复，只讲**怎么做对**。
@@ -14,11 +14,11 @@ description: 给 cccodroid 组件市场写新组件或改已有组件（recipes/
    官方仓库确实没有、而组件非用不可的，才走 `fetch`。
 2. **查重。** 看已有组件（`recipes/*/recipe.json` 的 `roots`）和底座会不会已经带了同一批包。见下文「别重复带包」。
 3. **复制最接近的配方改。** 普通命令行工具照 `recipes/gh/`；glibc 程序照 `recipes/gpu-driver-glibc/`；要从上游取构件的照 `recipes/clvk-glibc/`。
-4. **本地检查**（要 Node 22 和 cccodroid 仓库的 `devkit/`）：
+4. **本地检查**（要 Node 22 和 coxdragon 仓库的 `devkit/`）：
    ```sh
    node tools/check-recipes.mjs
-   node tools/ci-build.mjs --devkit ../cccodroid/devkit --only <id> --dry        # 只解依赖，看闭包多大
-   node tools/ci-build.mjs --devkit ../cccodroid/devkit --only <id> --no-upload  # 真打包，不上传
+   node tools/ci-build.mjs --devkit ../coxdragon/devkit --only <id> --dry        # 只解依赖，看闭包多大
+   node tools/ci-build.mjs --devkit ../coxdragon/devkit --only <id> --no-upload  # 真打包，不上传
    ```
 5. **开 PR。** 用仓库的 PR 模板，交接时说清楚：组件多大（下载 / 解开后）、和哪些组件共用了包、`selftest` 在真机上的输出。
 6. **合并后真机验证**，见文末「真机验证」，再单独开一个 PR 往 `verified.json` 加记录。
@@ -64,8 +64,8 @@ skill 里要写明「多大、从哪下」，并且**让 Claude 先告诉用户�
 
 ### 包装脚本
 
-- 只用非交互参数：cccodroid 里 Claude 没有 TTY，任何等回车、等确认的地方都会卡死。
-- 不写死路径：要前缀就用 `{{PREFIX}}`（打包时替换成真实前缀）或 `$PREFIX`，**不许出现 `/data/data/com.termux`**，也别写死 `cc.codroid`。
+- 只用非交互参数：coxdragon 里代理 没有 TTY，任何等回车、等确认的地方都会卡死。
+- 不写死路径：要前缀就用 `{{PREFIX}}`（打包时替换成真实前缀）或 `$PREFIX`，**不许出现 `/data/data/com.termux`**，也别写死 `cox.dragon`。
   shebang 推荐 `#!{{PREFIX}}/bin/sh`（或 `bash`）。
 - 临时文件放 `$TMPDIR`，**别写 `/tmp`**（安卓上应用写不进）。
 - 组件自己的私有文件放 `usr/share/cccodroid/components/<id>/` 或 `usr/libexec/devkit/components/<id>/`，别散到公共目录里抢别的组件的文件名。
@@ -116,7 +116,7 @@ skill 里要写明「多大、从哪下」，并且**让 Claude 先告诉用户�
 
 ## 真机验证
 
-在装了 cccodroid 的设备上、cccodroid 的终端里跑通用验证脚本（`tools/verify-device.mjs`，用法见文件头）。它会：
+在装了 cccodroid 的设备上、coxdragon 的终端里跑通用验证脚本（`tools/verify-device.mjs`，用法见文件头）。它会：
 从签名索引装组件 → 跑 `selftest` 看退出码 → 卸载 → 核对工具包本体没被改动 → 打印一条 `verified.json` 记录。
 
 - 把打印的记录原样提 PR 进 `verified.json`。`checks` 要如实写：哪步做了、哪步没做，有异常就写上

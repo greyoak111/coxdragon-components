@@ -4,8 +4,8 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 
 export const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
-export const REPO = process.env.GITHUB_REPOSITORY || "greyoak111/cccodroid-components";
-export const APP_REPO = "greyoak111/cccodroid";
+export const REPO = process.env.GITHUB_REPOSITORY || "greyoak111/coxdragon-components";
+export const APP_REPO = "greyoak111/coxdragon";
 
 export function recipes() {
   const dir = path.join(ROOT, "recipes");

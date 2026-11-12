@@ -1,12 +1,12 @@
-# cccodroid-components
+# coxdragon-components
 
 [English](README.md)
 
-[cccodroid](https://github.com/greyoak111/cccodroid)（安卓上的 Claude Code 启动台）的社区组件配方仓库。
+[coxdragon](https://github.com/greyoak111/coxdragon)（安卓上的 Codex 工作台）的社区组件配方仓库。
 
-组件是可选安装的软件包，在 cccodroid 的「扩展」页安装，比如 GitHub 命令行、LibreOffice、电路仿真、本地大模型推理。装好后 cccodroid 里的 Claude 就能用它：每个组件自带一个 skill，告诉 Claude 怎么用、有哪些坑。
+组件是可选安装的软件包，在 coxdragon 的「扩展」页安装，比如 GitHub 命令行、LibreOffice、电路仿真、本地大模型推理。装好后 coxdragon 里的代理就能用它：每个组件自带一个 skill，告诉 Claude 怎么用、有哪些坑。
 
-cccodroid 从 0.1.10 起读这个仓库。浏览器（Chromium）这类预置组件仍由 cccodroid 仓库发布。
+coxdragon 从 0.1.0 起读这个仓库；预置与社区两份签名索引都由这里的 `index` Release 发布，不再依赖 cccodroid 市场。
 
 ## 组件列表
 
@@ -70,7 +70,7 @@ App 里会标「未经真机验证」，装之前先看说明。
 ## 怎么运作
 
 - **仓库里只有配方，没有二进制。** 配方写的是 Termux 包名。CI 从 Termux 官方仓库下载 `.deb`，逐个核对 SHA-256，把前缀从 `com.termux` 等长改写成 `cc.codroid`，再打包。官方仓库里确实没有、而组件运行又必需的上游构件，可以用 `fetch` 声明 URL 和 SHA-256，由 CI 下载核对。
-- **每个工具包版本各打一份。** 组件只装 cccodroid 工具包里没有的东西，所以 [`bases.json`](bases.json) 里列的每个工具包版本都要分别打包，App 装和用户工具包匹配的那份。cccodroid 发了新工具包，就在这里加一行。
+- **每个工具包版本各打一份。** 组件只装 cccodroid 工具包里没有的东西，所以 [`bases.json`](bases.json) 里列的每个工具包版本都要分别打包，App 装和用户工具包匹配的那份。coxdragon 发了新工具包，就在这里加一行。
 - **索引签名。** CI 把 `components.json` 发到 `index` Release，并用 ed25519 签名（`components.json.sig`）。App 用内置公钥验签，索引或包被篡改就装不上。
 - **真机验证。** `verified.json` 记录的是在真机上装过、跑过自检、卸干净了的构建；没记录的，在 App 里显示「未经真机验证」。换了新工具包后，如果组件自己的包和它用到的底座包都没变，CI 会自动继承旧的验证记录，只有真变了的才需要重新验证。
 - **审计。** 每个 PR 都会跑格式检查（`check-recipes.mjs`），再用 `audit.mjs` 照正式流程真打一次包，检查这些：
@@ -82,11 +82,11 @@ App 里会标「未经真机验证」，装之前先看说明。
 
 ## 添加组件
 
-先读 [组件编写规则](.claude/skills/component-authoring/SKILL.md)，再看 [CONTRIBUTING.md](CONTRIBUTING.md) 和 [配方格式](docs/recipe.md)。不知道做什么的话，看 [组件征集](docs/wanted.md)：维护者不再自己做的候选和已有的实测结论都在里面，认领在 [#52](https://github.com/greyoak111/cccodroid-components/issues/52)。最快的办法是复制 `recipes/gh/` 来改；带包装脚本的复杂例子可以参考 `recipes/iverilog/` 或 `recipes/llama-cpp/`。
+先读 [组件编写规则](.claude/skills/component-authoring/SKILL.md)，再看 [CONTRIBUTING.md](CONTRIBUTING.md) 和 [配方格式](docs/recipe.md)。不知道做什么的话，看 [组件征集](docs/wanted.md)：维护者不再自己做的候选和已有的实测结论都在里面，认领在 [#52](https://github.com/greyoak111/coxdragon-components/issues/52)。最快的办法是复制 `recipes/gh/` 来改；带包装脚本的复杂例子可以参考 `recipes/iverilog/` 或 `recipes/llama-cpp/`。
 
 用 AI 助手写组件的话，仓库根目录的 [AGENTS.md](AGENTS.md) 就是写给它看的。
 
-反代、共享或转售账户、破甲、批量操控账号这几类组件，市场一律不收，已上架的发现即下架（见 [CONTRIBUTING.md](CONTRIBUTING.md) 的「不收」）。这些做法最后坑的是普通用户，cccodroid 的立场写在 [本项目反对的做法](https://github.com/greyoak111/cccodroid/blob/main/README.zh-CN.md#本项目反对的做法)。
+反代、共享或转售账户、破甲、批量操控账号这几类组件，市场一律不收，已上架的发现即下架（见 [CONTRIBUTING.md](CONTRIBUTING.md) 的「不收」）。这些做法最后坑的是普通用户，coxdragon 的立场写在 [本项目反对的做法](https://github.com/greyoak111/coxdragon/blob/main/README.zh-CN.md#本项目反对的做法)。
 
 ## 致谢
 
@@ -99,4 +99,4 @@ GitHub 的「贡献者」列表只统计代码提交。报告问题、测试机�
 
 ## 许可证
 
-本仓库里的配方、脚本和文档采用 Apache-2.0。打包的软件各自保留上游许可证，记录在各配方里。
+本仓库里的配方、脚本和文档采用 **AGPL-3.0 或更高版本**（上游 Apache-2.0 文本保留在 `LICENSE-APACHE-2.0`）。打包的软件各自保留上游许可证，记录在各配方里。

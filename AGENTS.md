@@ -1,6 +1,6 @@
 # 给 AI 助手：在这个仓库里干活
 
-这是 cccodroid 的组件市场：`recipes/<id>/` 是配方，CI 打包并出签名索引。
+这是 coxdragon 的组件市场：`recipes/<id>/` 是配方，CI 打包并出签名索引。
 
 **写新组件、改配方前，先完整读 [`.claude/skills/component-authoring/SKILL.md`](.claude/skills/component-authoring/SKILL.md)。**
 里面是 CI 会拦的硬规则和评审会退回的规矩。改完跑 `node tools/check-recipes.mjs`。

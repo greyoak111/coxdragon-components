@@ -1,12 +1,12 @@
-# cccodroid-components
+# coxdragon-components
 
 [中文](README.zh-CN.md)
 
-Community component recipes for [cccodroid](https://github.com/greyoak111/cccodroid), the Android launcher for Claude Code.
+Community component recipes for [coxdragon](https://github.com/greyoak111/coxdragon), the Android Codex workbench.
 
-A component is an optional software bundle that you install from cccodroid's Extensions page. Examples include the GitHub CLI, LibreOffice, circuit simulators and local LLM inference. Once installed, Claude inside cccodroid can use it. Each component ships a skill that tells Claude how to use it and what to watch out for.
+A component is an optional software bundle that you install from coxdragon's Extensions page. Examples include the GitHub CLI, LibreOffice, circuit simulators and local LLM inference. Once installed, the agent inside coxdragon can use it. Each component ships a skill that tells Claude how to use it and what to watch out for.
 
-cccodroid reads this repository since 0.1.10. Preset components such as the browser (Chromium) are still published from the cccodroid repository.
+coxdragon reads this repository since 0.1.0. Both the preset and community signed indexes are published from the `index` release here; the cccodroid market is not used.
 
 ## Components
 
@@ -70,7 +70,7 @@ The app labels these "not verified on a device". Read the description before ins
 ## How it works
 
 - **This repo holds recipes only, no binaries.** A recipe lists Termux package names. CI downloads the official Termux `.deb` files, checks every SHA-256, rewrites the prefix from `com.termux` to `cc.codroid` (same length, byte for byte), and packs the result. A recipe may also declare an upstream artifact with `fetch` (URL plus SHA-256). This is only for artifacts the component needs at runtime that the official repository doesn't have; CI downloads and checks them.
-- **One build per toolchain version.** Components contain only what the cccodroid toolchain lacks, so each one is built against every toolchain listed in [`bases.json`](bases.json). The app installs the build that matches the user's toolchain. When cccodroid ships a new toolchain, it gets a line here.
+- **One build per toolchain version.** Components contain only what the cccodroid toolchain lacks, so each one is built against every toolchain listed in [`bases.json`](bases.json). The app installs the build that matches the user's toolchain. When coxdragon ships a new toolchain, it gets a line here.
 - **Signed index.** CI publishes `components.json` to the `index` release with an ed25519 signature (`components.json.sig`). The app checks it against a built-in public key, so a tampered index or package won't install.
 - **Device verification.** `verified.json` lists builds that were installed on a real device, passed their self-test and uninstalled cleanly. Anything not listed shows as "not verified on a device" in the app. After a new toolchain, a build inherits the earlier record if neither the component's packages nor the toolchain packages it relies on have changed. Only builds that actually changed need a new test.
 - **Audit.** Every pull request runs the format check (`check-recipes.mjs`). Then `audit.mjs` builds the package for real and checks:
@@ -82,11 +82,11 @@ The app labels these "not verified on a device". Read the description before ins
 
 ## Adding a component
 
-Read the [authoring rules](.claude/skills/component-authoring/SKILL.md), then [CONTRIBUTING.md](CONTRIBUTING.md) and the [recipe format](docs/recipe.md). Looking for something to build? [Wanted components](docs/wanted.md) lists candidates the maintainer won't build alone, with the test results so far; claim one in [#52](https://github.com/greyoak111/cccodroid-components/issues/52). The quickest start is to copy `recipes/gh/`. For larger examples with wrapper scripts, see `recipes/iverilog/` or `recipes/llama-cpp/`.
+Read the [authoring rules](.claude/skills/component-authoring/SKILL.md), then [CONTRIBUTING.md](CONTRIBUTING.md) and the [recipe format](docs/recipe.md). Looking for something to build? [Wanted components](docs/wanted.md) lists candidates the maintainer won't build alone, with the test results so far; claim one in [#52](https://github.com/greyoak111/coxdragon-components/issues/52). The quickest start is to copy `recipes/gh/`. For larger examples with wrapper scripts, see `recipes/iverilog/` or `recipes/llama-cpp/`.
 
 If an AI assistant writes the component for you, [AGENTS.md](AGENTS.md) at the repository root is written for it.
 
-The market doesn't accept components for reverse proxies, shared or resold accounts, jailbreaking or mass-controlled accounts, and removes any it finds (see "Not accepted" in [CONTRIBUTING.md](CONTRIBUTING.md)). These practices end up hurting ordinary users; cccodroid's position is in [What this project stands against](https://github.com/greyoak111/cccodroid#what-this-project-stands-against).
+The market doesn't accept components for reverse proxies, shared or resold accounts, jailbreaking or mass-controlled accounts, and removes any it finds (see "Not accepted" in [CONTRIBUTING.md](CONTRIBUTING.md)). These practices end up hurting ordinary users; coxdragon's position is in [What this project stands against](https://github.com/greyoak111/coxdragon#what-this-project-stands-against).
 
 ## Thanks
 

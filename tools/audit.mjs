@@ -1,5 +1,5 @@
 // 组件审计（PR 时 CI 跑；本地也能跑）：照正式流程真打一次包（不上传），对产物做静态检查，出一份 Markdown 报告。
-//   node tools/audit.mjs --devkit <cccodroid 仓库的 devkit 目录> [--only a,b | --changed <git 基准>] [--out 报告.md] [--base-list 底座文件清单]
+//   node tools/audit.mjs --devkit <coxdragon 仓库的 devkit 目录> [--only a,b | --changed <git 基准>] [--out 报告.md] [--base-list 底座文件清单]
 //
 // 只对 bases.json 里第一个（最新的）底座审。查的东西：
 //   · 包清单、体积、和上一版比多了少了什么、和别的组件共用了哪些包
@@ -15,9 +15,9 @@ import { ROOT, REPO, APP_REPO, recipes, bases, run } from "./lib.mjs";
 
 const args = process.argv.slice(2);
 const opt = (k) => { const i = args.indexOf("--" + k); return i >= 0 ? args[i + 1] : undefined; };
-const DEVKIT = path.resolve(opt("devkit") || "../cccodroid/devkit");
+const DEVKIT = path.resolve(opt("devkit") || "../coxdragon/devkit");
 const WORK = path.resolve(process.env.WORK || path.join(ROOT, "work"));
-const TARGET = "cc.codroid", PFX = `/data/data/${TARGET}/files/`;
+const TARGET = "cox.dragon", PFX = `/data/data/${TARGET}/files/`;
 const all = recipes(), byId = new Map(all.map((r) => [r.id, r]));
 
 // ── 审哪些 ──
@@ -163,7 +163,7 @@ function publishedMeta(id) {
 }
 
 const mb = (n) => (n / 1048576).toFixed(1) + " MB";
-// /data/data/cc.codroid/files/usr/lib → usr/lib（/data/user/0/ 是同一个地方）
+// /data/data/cox.dragon/files/usr/lib → usr/lib（/data/user/0/ 是同一个地方）
 const rel = (p) => p.replace(`/data/user/0/${TARGET}/files/`, PFX).replace(PFX, "");
 const ours = (p) => p.startsWith(PFX) || p.startsWith(`/data/user/0/${TARGET}/files/`);
 const SKILL_FLAGS = [

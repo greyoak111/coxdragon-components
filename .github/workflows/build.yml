@@ -24,7 +24,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
         with:
-          repository: greyoak111/cccodroid
+          repository: greyoak111/coxdragon
           path: app
           sparse-checkout: devkit
       - uses: actions/setup-node@v4

@@ -6,7 +6,7 @@
 
 下面这些组件**维护者不打算自己做**，谁需要谁来做。已经实测过的结论都写在这里，接手可以省不少路。
 
-**怎么认领**：在 [组件征集 issue](https://github.com/greyoak111/cccodroid-components/issues/52) 下留言说你要做哪个，免得撞车；然后按 [CONTRIBUTING.md](../CONTRIBUTING.md) 写配方、开 PR。评审照常，合并后真机验证过才算上架。不在这份清单里的组件也欢迎，先开 issue 说一声用途。
+**怎么认领**：在 [组件征集 issue](https://github.com/greyoak111/coxdragon-components/issues/52) 下留言说你要做哪个，免得撞车；然后按 [CONTRIBUTING.md](../CONTRIBUTING.md) 写配方、开 PR。评审照常，合并后真机验证过才算上架。不在这份清单里的组件也欢迎，先开 issue 说一声用途。
 
 ### 有实测结论的
 
@@ -24,7 +24,7 @@
 2026-10-19 实测（Gradle 9.8.1 / JDK 21 / AGP 9.4.1 / compileSdk 36）：
 
 - 最小 Kotlin 工程能出 debug APK、`apksigner` 验签通过、装到本机能打开；缓存热后重构建约 7 秒，首次约 7 分钟（下依赖）。JVM `-Xmx2048m` 够用。
-- AGP 从 Maven 下的 aapt2 是 x86 的，要在 `gradle.properties` 写 `android.aapt2FromMavenOverride=/data/data/cc.codroid/files/usr/bin/aapt2`。构建日志会有大量 `No package ID 7f found` 报错但不影响小工程，**大一点的工程还要再测**。
+- AGP 从 Maven 下的 aapt2 是 x86 的，要在 `gradle.properties` 写 `android.aapt2FromMavenOverride=/data/data/cox.dragon/files/usr/bin/aapt2`。构建日志会有大量 `No package ID 7f found` 报错但不影响小工程，**大一点的工程还要再测**。
 - **SDK（android.jar、build-tools）按谷歌许可不能随组件分发**：组件只能带 Gradle 和一个引导脚本，让用户自己在终端跑 `sdkmanager`、亲手接受许可（约 300 MB）。
 - 安装：有 Shizuku 时 `priv cp` 到 `/data/local/tmp` 再 `pm install`。没有 Shizuku 的安装方式需要 App 配合，做的人请在 issue 里提，维护者来改 App。
 
@@ -70,7 +70,7 @@
 
 The maintainer **doesn't plan to build these**: if you need one, build it. Everything already tested is written down here to save you time.
 
-**To claim one**, comment on the [wanted-components issue](https://github.com/greyoak111/cccodroid-components/issues/52) so two people don't do the same thing, then follow [CONTRIBUTING.md](../CONTRIBUTING.md). Review works as usual, and a component is listed once it has passed on-device verification. Ideas not on this list are welcome too; open an issue first and say what it's for.
+**To claim one**, comment on the [wanted-components issue](https://github.com/greyoak111/coxdragon-components/issues/52) so two people don't do the same thing, then follow [CONTRIBUTING.md](../CONTRIBUTING.md). Review works as usual, and a component is listed once it has passed on-device verification. Ideas not on this list are welcome too; open an issue first and say what it's for.
 
 ### Tested
 
@@ -88,7 +88,7 @@ Tested 2026-10-21 on cccodroid 0.3.5 / devkit-2026.10.18:
 Tested 2026-10-19 (Gradle 9.8.1 / JDK 21 / AGP 9.4.1 / compileSdk 36):
 
 - A minimal Kotlin project builds a debug APK, passes `apksigner verify`, installs and opens on the device. Warm rebuilds take about 7 s; the first build about 7 minutes (dependency downloads). `-Xmx2048m` is enough.
-- The aapt2 AGP pulls from Maven is x86; set `android.aapt2FromMavenOverride=/data/data/cc.codroid/files/usr/bin/aapt2` in `gradle.properties`. The log fills with `No package ID 7f found` errors that don't affect a small project; **larger projects still need testing**.
+- The aapt2 AGP pulls from Maven is x86; set `android.aapt2FromMavenOverride=/data/data/cox.dragon/files/usr/bin/aapt2` in `gradle.properties`. The log fills with `No package ID 7f found` errors that don't affect a small project; **larger projects still need testing**.
 - **Google's license forbids redistributing the SDK** (android.jar, build-tools), so a component can only carry Gradle plus a setup script; the user runs `sdkmanager` in the terminal and accepts the license themselves (about 300 MB).
 - Installing: with Shizuku, `priv cp` to `/data/local/tmp`, then `pm install`. Installing without Shizuku needs app support; raise it in the issue and the maintainer will change the app.
 

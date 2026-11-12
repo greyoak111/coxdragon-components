@@ -5,13 +5,13 @@
 ```
 recipes/<id>/
   recipe.json        必需：组件定义
-  skill/SKILL.md     必需：告诉 cccodroid 里的 Claude 怎么用它（装好后自动成为一个 skill）
+  skill/SKILL.md     必需：告诉 coxdragon 里的代理 怎么用它（装好后自动成为一个 skill）
   skill/*            可选：skill 的其余文件
   <其他文件>          可选：被 files 引用的包装脚本等
 ```
 
 配方**只写"装哪些包"**，二进制由 CI 从 [Termux 官方仓库](https://packages.termux.dev) 取 `.deb`、逐个核对 SHA256、
-把前缀从 `com.termux` 等长改写成 `cc.codroid` 后打包。仓库里不放任何二进制。
+把前缀从 `com.termux` 等长改写成 `cox.dragon` 后打包。仓库里不放任何二进制。
 
 例外是 `fetch`：组件要用的东西官方仓库里确实没有时（例如 glibc 侧的 OpenCL —— 厂商的 `libOpenCL.so`
 是 bionic 库，glibc 程序加载不了，官方仓库里也没有可用的替代），可以声明**该组件自己的上游构件**的 URL +
@@ -38,9 +38,9 @@ SHA256，CI 下载核对后打进包里。规则见下面「`fetch`：仓库外�
 | `files` | | 额外放进包里的文件：`{ "usr/bin/xxx": { "src": "xxx", "mode": "755" } }`。目标只能在 `usr/` 下；内容里的 `{{PREFIX}}` 会换成真实前缀 |
 | `fetch` | | 仓库之外的上游构件（官方仓库里没有的东西），见下节 |
 | `npm` | | 只在 npm 上发布的 Node 程序，按配方目录里的 `package-lock.json` 装，见「`npm`」一节 |
-| `needs` | | `{ "shizuku": bool, "display": bool, "gpu": bool \| "adreno" \| "mali" }` —— 用到这些时如实写，App 据此提示。`gpu: "adreno"` = 只能用在高通骁龙（Adreno GPU）上（cccodroid 0.1.11 起）；`gpu: "mali"` = 只能用在 ARM Mali GPU（天玑、Exynos 等）上（cccodroid 0.3.3 起）。App 在没有对应设备节点的机器上直接不给装，更早的版本忽略 |
-| `requires` | | 依赖的其它组件 id，例如 `["gpu-driver-glibc"]`。App 会让用户先装它们；有组件依赖时不让卸载被依赖的那个（cccodroid 0.1.11 起；更早的版本忽略） |
-| `mcp` | | `{ "name": "bilibili", "bin": "bilibili-mcp" }` —— 组件本身是 stdio 型 MCP 服务时写：装好后 App 用 `claude mcp add` 以 `name` 注册 `$PREFIX/bin/<bin>`，卸载时注销。`bin` 必须是 `bin` 里的一个；`category` 一般写 `mcp`（cccodroid 0.6.16 起；更早的版本忽略，只装命令） |
+| `needs` | | `{ "shizuku": bool, "display": bool, "gpu": bool \| "adreno" \| "mali" }` —— 用到这些时如实写，App 据此提示。`gpu: "adreno"` = 只能用在高通骁龙（Adreno GPU）上（coxdragon 0.1.0 起）；`gpu: "mali"` = 只能用在 ARM Mali GPU（天玑、Exynos 等）上（coxdragon 0.1.0 起）。App 在没有对应设备节点的机器上直接不给装，更早的版本忽略 |
+| `requires` | | 依赖的其它组件 id，例如 `["gpu-driver-glibc"]`。App 会让用户先装它们；有组件依赖时不让卸载被依赖的那个（coxdragon 0.1.0 起；更早的版本忽略） |
+| `mcp` | | `{ "name": "bilibili", "bin": "bilibili-mcp" }` —— 组件本身是 stdio 型 MCP 服务时写：装好后 App 用 `claude mcp add` 以 `name` 注册 `$PREFIX/bin/<bin>`，卸载时注销。`bin` 必须是 `bin` 里的一个；`category` 一般写 `mcp`（coxdragon 0.1.0 起；更早的版本忽略，只装命令） |
 | `homepage` | | 上游主页 |
 | `maintainers` | | 维护这个配方的 GitHub 用户名 |
 | `notes` | | 给维护者看的备注 |
@@ -152,7 +152,7 @@ postinst 里的 pip 看到依赖已满足就不再联网。
 
 - 只收 `files.pythonhosted.org` 上的 `*-py3-none-any.whl` / `*-py2.py3-none-any.whl`（纯 Python）。带 C 扩展的包走 Termux 仓库，那里没有就算做不了。
 - 每个 wheel 写 PyPI 页面上的 SHA256；同一个包只写一次。
-- 怎么知道要带哪些：看包 METADATA 的 `Requires-Dist`，减掉 Termux 包已经提供的；或者在 cccodroid 终端里把组件装上、看 postinst 的 pip 输出了哪些 `Downloading`。
+- 怎么知道要带哪些：看包 METADATA 的 `Requires-Dist`，减掉 Termux 包已经提供的；或者在 coxdragon 终端里把组件装上、看 postinst 的 pip 输出了哪些 `Downloading`。
 - **CI 自检跑首次运行时设了 `PIP_NO_INDEX=1`**：少带一个，postinst 的 pip 就装不上、selftest 的 import 失败。审计报告里 postinst 有 pip、配方又没写 `pip` 的，会单独提醒。
 
 ## skill/SKILL.md
@@ -170,7 +170,7 @@ description: <一句话：什么时候该用它>
 
 - 涉及登录的，**绝不让 Claude 读取或打印令牌/密码**，让用户自己在终端里登录。
 - 会对外发布、删除、花钱的操作，写明"先问用户"。
-- 命令一律带非交互参数（cccodroid 里 Claude 没有 TTY）。
+- 命令一律带非交互参数（coxdragon 里代理 没有 TTY）。
 
 ## 版本与发布
 
@@ -184,7 +184,7 @@ description: <一句话：什么时候该用它>
 
 ```json
 { "gh": { "2.102.0-r1": { "13ba8abc3e53": {
-  "date": "2026-10-15", "device": "Lenovo TB320FC / Android 15", "app": "cccodroid 0.1.9",
+  "date": "2026-10-15", "device": "Lenovo TB320FC / Android 15", "app": "coxdragon 0.1.0",
   "checks": "装好、selftest 通过、skill 装上", "by": "greyoak111" } } } }
 ```
 
@@ -195,6 +195,6 @@ description: <一句话：什么时候该用它>
 它依赖链里由底座提供的包（构建清单的 `baseDeps`）在两个底座里版本都相同、它 requires 的组件在新底座上也算验证过，
 就自动继承那条记录（索引里带 `inherited`：从哪个底座、为什么）。只有真变了的才进待测列表。
 
-**批量真机验证**：`node tools/verify-device.mjs --pending --app "cccodroid <版本>" --by <GitHub 用户名>`
+**批量真机验证**：`node tools/verify-device.mjs --pending --app "coxdragon <版本>" --by <GitHub 用户名>`
 把当前工具包下所有还没验证（含继承）的组件按依赖顺序挨个验完，最后打印一份合并好的记录。
 加 `--pr` 就直接把通过的记录并进 `verified.json` 开 PR（用 gh，要对本仓库有写权限；不用 clone）。

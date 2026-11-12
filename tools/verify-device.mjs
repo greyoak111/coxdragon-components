@@ -1,6 +1,6 @@
 // 真机验证一个组件，打印一条可以直接提 PR 进 verified.json 的记录。
 //
-// 在装了 cccodroid 的设备上、cccodroid 的终端里跑（走 App 自己的网关装卸，和用户点按钮是同一条路）：
+// 在装了 cccodroid 的设备上、coxdragon 的终端里跑（走 App 自己的网关装卸，和用户点按钮是同一条路）：
 //   node verify-device.mjs <组件 id> --app "cccodroid 0.1.11" [--by <GitHub 用户名>] [--keep] [--selftest-timeout 分钟] [--out 结果.txt]
 //   node verify-device.mjs --pending --app … --by … [--out 结果.txt] [--pr]
 //     --pr：跑完直接把通过的记录并进 verified.json、开 PR（用 gh，要已登录且对市场仓库有写权限；
@@ -16,7 +16,7 @@
 //   5. 跑索引里的 selftest，看退出码（0 = 能用），记最后一行输出
 //   6. 卸载（--keep 就不卸）→ 组件的文件都清掉了没有 → 工具包本体和基准比有没有被改
 //   7. 原来就装着的，装回去
-// 网关令牌在 App 里面读，不打印。只读写 cccodroid 自己的目录。
+// 网关令牌在 App 里面读，不打印。只读写 coxdragon 自己的目录。
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync, spawnSync } from "node:child_process";
@@ -41,13 +41,13 @@ if (PENDING ? ID0 : !ID0 || !/^[a-z0-9][a-z0-9-]{0,39}$/.test(ID0)) {
   process.exit(2);
 }
 
-const PREFIX = process.env.PREFIX || "/data/data/cc.codroid/files/usr";
+const PREFIX = process.env.PREFIX || "/data/data/cox.dragon/files/usr";
 const COMP = path.join(path.dirname(PREFIX), "components");
 const HOME = process.env.HOME || path.join(path.dirname(PREFIX), "home");
 const PORT = process.env.CCAPP_PORT || 8791;
 let TOKEN;
 try { TOKEN = fs.readFileSync(process.env.CCAPP_TOKEN_FILE || path.join(HOME, ".gateway-token"), "utf8").trim(); }
-catch { console.log("✗ 读不到网关令牌：要在 cccodroid 的终端里跑"); process.exit(2); }
+catch { console.log("✗ 读不到网关令牌：要在 coxdragon 的终端里跑"); process.exit(2); }
 
 // --pr 要用 gh：开跑前就查，别等验完一大圈才发现开不了 PR
 if (PR) {
@@ -60,7 +60,7 @@ if (OUT) fs.writeFileSync(OUT, "");
 const log = (s = "") => { console.log(s); if (OUT) fs.appendFileSync(OUT, s + "\n"); };
 // 连网关失败时重试，最多 90 秒，并记下错误码：
 //   ECONNREFUSED = 网关不在（重启、被系统杀了又拉起），去翻 gateway.log；
-//     （在 cccodroid 终端里跑时这种情况不会出现：终端本身靠网关转发，网关断了脚本也跟着断）
+//     （在 coxdragon 终端里跑时这种情况不会出现：终端本身靠网关转发，网关断了脚本也跟着断）
 //   UND_ERR_SOCKET / ECONNRESET 多半是复用的空闲连接正被网关关掉（keep-alive 竞态）：10-22 那两次 fetch failed
 //     是在终端里跑的，网关一直在，网关日志里也没有这两个请求 —— 问题在客户端连接这一侧
 const api = async (p, body) => {
@@ -202,8 +202,8 @@ if (ir.ok) {
 }
 // 旧版 App 的组件列表里没有 selftest：去索引里找当前工具包那份构建的（社区、预置都看）
 async function selftestFromIndex(ID, base12) {
-  for (const u of ["https://github.com/greyoak111/cccodroid-components/releases/download/index/components.json",
-    "https://github.com/greyoak111/cccodroid/releases/download/components/components.json"]) {
+  for (const u of ["https://github.com/greyoak111/coxdragon-components/releases/download/index/components.json",
+    "https://github.com/greyoak111/coxdragon-components/releases/download/index/official.json"]) {
     try {
       const e = ((await (await fetch(u)).json()).components || {})[ID];
       const b = e && (e.builds || []).find((x) => String(x.base).startsWith(base12));
@@ -252,7 +252,7 @@ const record = {
   [ID]: { [c0.version]: { [base12]: {
     date: new Date().toISOString().slice(0, 10),
     device: `${prop("ro.product.manufacturer")} ${prop("ro.product.model")} / Android ${sdk}`.trim(),
-    app: APP || "cccodroid（版本没填，用 --app 补上）",
+    app: APP || "coxdragon（版本没填，用 --app 补上）",
     checks: [
       "installed from signed index",
       placed === 0 && shared > 0 ? `files already on device before install (placed 0, shared ${shared})` : `placed ${placed}, shared ${shared}`,
@@ -309,7 +309,7 @@ if (failed.length) { log(`\n✗ 没通过 ${failed.length} 个（别写记录）
 
 // 记录并进 verified.json → 新分支 → PR。全程 GitHub API（gh api），不 clone
 function openPr(recs, failed) {
-  const REPO = "greyoak111/cccodroid-components";
+  const REPO = "greyoak111/coxdragon-components";
   const gh = (...a) => execFileSync("gh", a, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
   const head = gh("api", `repos/${REPO}/git/ref/heads/main`, "--jq", ".object.sha");
   const cur = JSON.parse(gh("api", `repos/${REPO}/contents/verified.json?ref=main`));
