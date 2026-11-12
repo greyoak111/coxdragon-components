@@ -4,7 +4,7 @@
 
 [coxdragon](https://github.com/greyoak111/coxdragon)（安卓上的 Codex 工作台）的社区组件配方仓库。
 
-组件是可选安装的软件包，在 coxdragon 的「扩展」页安装，比如 GitHub 命令行、LibreOffice、电路仿真、本地大模型推理。装好后 coxdragon 里的代理就能用它：每个组件自带一个 skill，告诉 Claude 怎么用、有哪些坑。
+组件是可选安装的软件包，在 coxdragon 的「扩展」页安装，比如 GitHub 命令行、LibreOffice、电路仿真、本地大模型推理。装好后 coxdragon 里的代理就能用它：每个组件自带一个 skill，告诉代理怎么用、有哪些坑。
 
 coxdragon 从 0.1.0 起读这个仓库；预置与社区两份签名索引都由这里的 `index` Release 发布，不再依赖 cccodroid 市场。
 
@@ -41,7 +41,7 @@ coxdragon 从 0.1.0 起读这个仓库；预置与社区两份签名索引都由
 | `cloudflare` | Cloudflare 官方命令行（wrangler）：部署 Workers / Pages，管 R2 / KV / D1，本地跑 `wrangler dev` | 网络 | 用 `cf-login` 粘贴令牌登录 | (MIT OR Apache-2.0) AND Apache-2.0 |
 | `rclone` | rclone：本地目录、WebDAV、S3、Google Drive 等云存储的同步与备份 | 网络 | | MIT |
 
-表里的组件都在当前工具包（devkit-2026.10.28）上真机验证过：有的直接验，有的从旧工具包上的验证记录自动继承（见下面「真机验证」）。具体记录在 [`verified.json`](verified.json)。
+这里的组件都按 coxdragon 的工具包（devkit-2026.11.12）构建。市场是新的，还没有任何构建做过真机验证，App 里会标「未经真机验证」；验证记录写进 [`verified.json`](verified.json)。
 
 「仅骁龙」的组件，App 在别家芯片的设备上不给装。有依赖的组件，App 会先让你装好依赖，依赖也不能在它之前卸载。
 
@@ -49,9 +49,8 @@ coxdragon 从 0.1.0 起读这个仓库；预置与社区两份签名索引都由
 
 App 里会标「未经真机验证」，装之前先看说明。
 
-- `openai-bridge`（预览）：把你自己有权使用的 OpenAI Chat Completions API 转成本机的 Anthropic Messages 接口，再到「设置 → 接口与型号 → 自定义接口」里填本机地址。请求会发到你配置的远端，可能收费；服务只监听本机回环地址。装好后在终端运行 `openai-bridge configure` 配置；从 App 卸载前先运行 `openai-bridge uninstall --yes`。包体约 107 MiB。源仓库：[chenshi723/cccodroid-openai-bridge](https://github.com/chenshi723/cccodroid-openai-bridge)。
-- `bilibili-mcp`（MCP）：让 Claude 读 B 站——视频信息、章节、评论、字幕、搜索、收藏夹，只读。装好后自动注册为 MCP 服务 `bilibili`（cccodroid 0.6.16 起）。字幕、搜索、收藏夹要登录：在终端运行 `bilibili-mcp setup`。上游：[XZXZZX-Ai/bilibili-mcp](https://github.com/XZXZZX-Ai/bilibili-mcp)（Apache-2.0）。
-- `bili-groups`（MCP）：让 Claude 整理 B 站关注——列分组、建分组、批量移分组。**会改你的账号数据。** 装好后自动注册为 MCP 服务 `bili-groups`（cccodroid 0.6.16 起）；在终端运行 `bili-groups login` 扫码登录。脚本作者 chenshi723，cccodroid 群友分享（Apache-2.0）。
+- `bilibili-mcp`（MCP）：让代理读 B 站——视频信息、章节、评论、字幕、搜索、收藏夹，只读。装好后自动注册为 MCP 服务 `bilibili`（coxdragon）。字幕、搜索、收藏夹要登录：在终端运行 `bilibili-mcp setup`。上游：[XZXZZX-Ai/bilibili-mcp](https://github.com/XZXZZX-Ai/bilibili-mcp)（Apache-2.0）。
+- `bili-groups`（MCP）：让代理整理 B 站关注——列分组、建分组、批量移分组。**会改你的账号数据。** 装好后自动注册为 MCP 服务 `bili-groups`（coxdragon）；在终端运行 `bili-groups login` 扫码登录。脚本作者 chenshi723，cccodroid 群友分享（Apache-2.0）。
 - `skia-video`（图像影音）：用 Skia 逐帧绘制文字、图形、图片和关键帧动画，配合底座的 ffmpeg 生成视频、在现有视频上叠加图层，或导出 PNG 静帧。约 3 MB。
 - `code-quality`（开发）：shellcheck、shfmt、ruff 三件套，`code-quality check` 默认只读，`fmt --write` 才改文件。
 - `backup`（网络）：restic 加密备份、age 文件加密、rsync 同步，`ccbackup` 包装常用流程。仓库密码文件由你自己建，包装不读内容。
@@ -67,10 +66,12 @@ App 里会标「未经真机验证」，装之前先看说明。
 - `minecraft-server`（其他）：原生跑 Paper 1.21.11 服务端，Java 21 由底座提供。第一次启动会从 Mojang 官方下载原版服务端（约 54 MB）并打补丁，实测近 9 分钟；要你自己读并同意 [Minecraft EULA](https://aka.ms/MinecraftEULA)。默认只听本机，局域网联机要显式打开。
 - `qq-bot`（网络）：在手机上原生跑 Linux 版 QQ + NapCat 的 OneBot 机器人，只回复白名单里的会话，明确以 AI 身份回复。第一次 `setup` 经你同意后从腾讯官方和 NapCat 的 GitHub Release 下载，共约 307 MB、装后约 1.1 GB。**免责声明：本组件是社区作品，与腾讯、QQ、NapCat 均无关联，未获官方授权或认可；它通过非官方框架接管 QQ 客户端，可能违反腾讯的服务协议，登录的 QQ 号可能被限制、冻结或封禁，风险与损失由使用者自行承担，建议用小号。机器人的回复由 AI 生成，使用者对它发出的全部内容负责，须遵守法律法规、平台规则和群规；不得用于批量注册、养号、刷屏、营销群发或冒充真人。NapCat 限非商业使用。组件按「现状」提供，不作任何担保。**
 
+`blender`、`libreoffice`、`qq-bot` 和 GPU 系列（`gpu-driver`、`gpu-driver-glibc`、`gpu-driver-mali`、`clvk-glibc`、`gpu-bench`）的配方已经在仓库里，但还没针对 coxdragon 工具包构建，所以 App 里暂时不提供。
+
 ## 怎么运作
 
-- **仓库里只有配方，没有二进制。** 配方写的是 Termux 包名。CI 从 Termux 官方仓库下载 `.deb`，逐个核对 SHA-256，把前缀从 `com.termux` 等长改写成 `cc.codroid`，再打包。官方仓库里确实没有、而组件运行又必需的上游构件，可以用 `fetch` 声明 URL 和 SHA-256，由 CI 下载核对。
-- **每个工具包版本各打一份。** 组件只装 cccodroid 工具包里没有的东西，所以 [`bases.json`](bases.json) 里列的每个工具包版本都要分别打包，App 装和用户工具包匹配的那份。coxdragon 发了新工具包，就在这里加一行。
+- **仓库里只有配方，没有二进制。** 配方写的是 Termux 包名。CI 从 Termux 官方仓库下载 `.deb`，逐个核对 SHA-256，把前缀从 `com.termux` 等长改写成 `cox.dragon`，再打包。官方仓库里确实没有、而组件运行又必需的上游构件，可以用 `fetch` 声明 URL 和 SHA-256，由 CI 下载核对。
+- **每个工具包版本各打一份。** 组件只装 coxdragon 工具包里没有的东西，所以 [`bases.json`](bases.json) 里列的每个工具包版本都要分别打包，App 装和用户工具包匹配的那份。coxdragon 发了新工具包，就在这里加一行。
 - **索引签名。** CI 把 `components.json` 发到 `index` Release，并用 ed25519 签名（`components.json.sig`）。App 用内置公钥验签，索引或包被篡改就装不上。
 - **真机验证。** `verified.json` 记录的是在真机上装过、跑过自检、卸干净了的构建；没记录的，在 App 里显示「未经真机验证」。换了新工具包后，如果组件自己的包和它用到的底座包都没变，CI 会自动继承旧的验证记录，只有真变了的才需要重新验证。
 - **审计。** 每个 PR 都会跑格式检查（`check-recipes.mjs`），再用 `audit.mjs` 照正式流程真打一次包，检查这些：

@@ -4,7 +4,7 @@
 
 Community component recipes for [coxdragon](https://github.com/greyoak111/coxdragon), the Android Codex workbench.
 
-A component is an optional software bundle that you install from coxdragon's Extensions page. Examples include the GitHub CLI, LibreOffice, circuit simulators and local LLM inference. Once installed, the agent inside coxdragon can use it. Each component ships a skill that tells Claude how to use it and what to watch out for.
+A component is an optional software bundle that you install from coxdragon's Extensions page. Examples include the GitHub CLI, LibreOffice, circuit simulators and local LLM inference. Once installed, the agent inside coxdragon can use it. Each component ships a skill that tells the agent how to use it and what to watch out for.
 
 coxdragon reads this repository since 0.1.0. Both the preset and community signed indexes are published from the `index` release here; the cccodroid market is not used.
 
@@ -41,7 +41,7 @@ coxdragon reads this repository since 0.1.0. Both the preset and community signe
 | `cloudflare` | Cloudflare CLI (wrangler): deploy Workers and Pages, manage R2 / KV / D1, run `wrangler dev` locally | Net | Log in with `cf-login` by pasting a token | (MIT OR Apache-2.0) AND Apache-2.0 |
 | `rclone` | rclone: sync and back up local folders, WebDAV, S3, Google Drive and more | Net | | MIT |
 
-Every component in the table has been verified on a real device with the current toolchain (devkit-2026.10.28). Some were tested directly; others inherited a verification from an earlier toolchain (see "Device verification" below). The records are in [`verified.json`](verified.json).
+Every component here is built against the coxdragon toolchain (`devkit-2026.11.12`). This market is new: no build has a device-verification record yet, so the app marks all of them "not verified on a device". Records are kept in [`verified.json`](verified.json).
 
 The app won't offer "Snapdragon only" components on devices with other chips. For components with dependencies, the app asks you to install those first and won't let you remove them while something still depends on them.
 
@@ -49,14 +49,13 @@ The app won't offer "Snapdragon only" components on devices with other chips. Fo
 
 The app labels these "not verified on a device". Read the description before installing.
 
-- `openai-bridge` (preview): turns an OpenAI Chat Completions API you're allowed to use into a local Anthropic Messages endpoint, which you then enter under Settings → Provider & model → Custom endpoints. Requests go to the remote service you configure and may cost money; the bridge only listens on the loopback address. After installing, run `openai-bridge configure` in the terminal; before removing it in the app, run `openai-bridge uninstall --yes`. About 107 MiB. Source: [chenshi723/cccodroid-openai-bridge](https://github.com/chenshi723/cccodroid-openai-bridge).
-- `bilibili-mcp` (MCP): lets Claude read Bilibili — video info, chapters, comments, subtitles, search, favorites. Read-only. Registered as the MCP server `bilibili` on install (cccodroid 0.6.16+). Subtitles, search and favorites need a login: run `bilibili-mcp setup` in the terminal. Upstream: [XZXZZX-Ai/bilibili-mcp](https://github.com/XZXZZX-Ai/bilibili-mcp) (Apache-2.0).
-- `bili-groups` (MCP): lets Claude organize your Bilibili followings — list and create follow groups, move people between groups in bulk. **Changes your account.** Registered as the MCP server `bili-groups` on install (cccodroid 0.6.16+); sign in with `bili-groups login` in the terminal. Scripts by chenshi723, shared in the cccodroid group (Apache-2.0).
+- `bilibili-mcp` (MCP): lets the agent read Bilibili — video info, chapters, comments, subtitles, search, favorites. Read-only. Registered as the MCP server `bilibili` on install (coxdragon). Subtitles, search and favorites need a login: run `bilibili-mcp setup` in the terminal. Upstream: [XZXZZX-Ai/bilibili-mcp](https://github.com/XZXZZX-Ai/bilibili-mcp) (Apache-2.0).
+- `bili-groups` (MCP): lets the agent organize your Bilibili followings — list and create follow groups, move people between groups in bulk. **Changes your account.** Registered as the MCP server `bili-groups` on install (coxdragon); sign in with `bili-groups login` in the terminal. Scripts by chenshi723, shared in the cccodroid group (Apache-2.0).
 - `skia-video` (Media): draws text, shapes, images and keyframe animation frame by frame with Skia, then uses the base ffmpeg to make a video, overlay layers on an existing one, or export PNG stills. About 3 MB.
 - `code-quality` (Dev): shellcheck, shfmt and ruff. `code-quality check` is read-only; only `fmt --write` changes files.
 - `backup` (Net): restic encrypted backups, age file encryption and rsync, wrapped by `ccbackup`. You create the repository password file yourself; the wrapper never reads it.
 - `android-build` (Dev): Gradle 9.9.1, using the base JDK 21, aapt2, d8 and apksigner to build Android projects on the phone. The Android SDK is not included: download the command-line tools yourself, unpack them with `android-build setup-sdk`, and accept the licenses in the terminal. About 128 MB.
-- `speech` (AI): sherpa-onnx speech to text (Whisper small) and text to speech (MeloTTS zh/en). Models are downloaded on demand — about 358 MB for recognition and 160 MB for speech — and Claude asks you first.
+- `speech` (AI): sherpa-onnx speech to text (Whisper small) and text to speech (MeloTTS zh/en). Models are downloaded on demand — about 358 MB for recognition and 160 MB for speech — and the agent asks you first.
 - `databases` (Dev): a local Valkey key-value store (Redis-compatible), listening on 127.0.0.1 only; `ccdb start / stop / status`. No PostgreSQL yet.
 - `data-tools` (Dev): miller (CSV/TSV/JSON), xmlstarlet and xmllint.
 - `math-min` (Science): qalc calculator, PARI/GP number theory, GNU units and headless gnuplot. Shares gnuplot with `octave`.
@@ -67,10 +66,12 @@ The app labels these "not verified on a device". Read the description before ins
 - `minecraft-server` (Other): a native Paper 1.21.11 server; Java 21 comes from the base. The first start downloads the vanilla server from Mojang (about 54 MB) and patches it, which took almost 9 minutes in testing. You must read and accept the [Minecraft EULA](https://aka.ms/MinecraftEULA) yourself. Listens locally by default; LAN play has to be turned on explicitly.
 - `qq-bot` (Net): runs Linux QQ + NapCat natively as a OneBot bot that only answers allow-listed conversations and always replies as an AI. The first `setup` downloads from Tencent and NapCat's GitHub Release after you agree — about 307 MB, about 1.1 GB installed. **Disclaimer: this is a community component, not affiliated with or endorsed by Tencent, QQ or NapCat. It drives the QQ client through an unofficial framework, which may breach Tencent's terms; the QQ account you log in with may be restricted, frozen or banned, at your own risk — use a spare account. Replies are AI-generated and you are responsible for everything the bot sends, including following the law, platform rules and group rules. Do not use it for mass registration, account farming, spam, marketing blasts or impersonating people. NapCat is licensed for non-commercial use only. Provided "as is", without warranty of any kind.**
 
+Recipes for `blender`, `libreoffice`, `qq-bot` and the GPU packages (`gpu-driver`, `gpu-driver-glibc`, `gpu-driver-mali`, `clvk-glibc`, `gpu-bench`) are in the repository but have not been built for the coxdragon toolchain yet, so the app does not offer them.
+
 ## How it works
 
-- **This repo holds recipes only, no binaries.** A recipe lists Termux package names. CI downloads the official Termux `.deb` files, checks every SHA-256, rewrites the prefix from `com.termux` to `cc.codroid` (same length, byte for byte), and packs the result. A recipe may also declare an upstream artifact with `fetch` (URL plus SHA-256). This is only for artifacts the component needs at runtime that the official repository doesn't have; CI downloads and checks them.
-- **One build per toolchain version.** Components contain only what the cccodroid toolchain lacks, so each one is built against every toolchain listed in [`bases.json`](bases.json). The app installs the build that matches the user's toolchain. When coxdragon ships a new toolchain, it gets a line here.
+- **This repo holds recipes only, no binaries.** A recipe lists Termux package names. CI downloads the official Termux `.deb` files, checks every SHA-256, rewrites the prefix from `com.termux` to `cox.dragon` (same length, byte for byte), and packs the result. A recipe may also declare an upstream artifact with `fetch` (URL plus SHA-256). This is only for artifacts the component needs at runtime that the official repository doesn't have; CI downloads and checks them.
+- **One build per toolchain version.** Components contain only what the coxdragon toolchain lacks, so each one is built against every toolchain listed in [`bases.json`](bases.json). The app installs the build that matches the user's toolchain. When coxdragon ships a new toolchain, it gets a line here.
 - **Signed index.** CI publishes `components.json` to the `index` release with an ed25519 signature (`components.json.sig`). The app checks it against a built-in public key, so a tampered index or package won't install.
 - **Device verification.** `verified.json` lists builds that were installed on a real device, passed their self-test and uninstalled cleanly. Anything not listed shows as "not verified on a device" in the app. After a new toolchain, a build inherits the earlier record if neither the component's packages nor the toolchain packages it relies on have changed. Only builds that actually changed need a new test.
 - **Audit.** Every pull request runs the format check (`check-recipes.mjs`). Then `audit.mjs` builds the package for real and checks:
@@ -99,4 +100,4 @@ GitHub's contributor list only counts commits. Reports and device testing are co
 
 ## License
 
-Recipes, scripts and documentation in this repository are Apache-2.0. Packaged software keeps its upstream license, recorded in each recipe.
+Recipes, scripts and documentation in this repository are licensed under **AGPL-3.0 or later** (the upstream Apache-2.0 text is kept in `LICENSE-APACHE-2.0`). Packaged software keeps its upstream license, recorded in each recipe.
