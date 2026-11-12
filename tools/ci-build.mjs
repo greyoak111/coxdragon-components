@@ -1,5 +1,5 @@
 // 给每个配方 × 每个底座打组件包，已经发布过的跳过：
-//   node tools/ci-build.mjs --devkit <cccodroid 仓库的 devkit 目录> [--only <id>] [--dry] [--no-upload]
+//   node tools/ci-build.mjs --devkit <coxdragon 仓库的 devkit 目录> [--only <id[,id…]>] [--dry] [--no-upload]
 //
 // 每个组件一个 Release（tag = 组件 id），资产：
 //   <id>-<版本>-for-<底座前 12 位>.tar.gz   安装包
@@ -13,6 +13,8 @@ const args = process.argv.slice(2);
 const opt = (k) => { const i = args.indexOf("--" + k); return i >= 0 ? args[i + 1] : undefined; };
 const DEVKIT = path.resolve(opt("devkit") || "../cccodroid/devkit");
 const DRY = args.includes("--dry"), UPLOAD = !args.includes("--no-upload") && !DRY;
+const ONLY = opt("only");
+const WANT = ONLY ? new Set(ONLY.split(",").map((s) => s.trim()).filter(Boolean)) : null;
 const WORK = path.resolve(process.env.WORK || path.join(ROOT, "work"));
 if (!fs.existsSync(path.join(DEVKIT, "devkit.mjs"))) { console.error("找不到 devkit.mjs: " + DEVKIT); process.exit(1); }
 
@@ -28,7 +30,7 @@ for (const b of bases()) {
   const baseSha = lock.gz.sha256;
   console.log(`\n══ 底座 ${b.tag}（${baseSha.slice(0, 12)}，${lock.target}）`);
   for (const r of recipes()) {
-    if (opt("only") && r.id !== opt("only")) continue;
+    if (WANT && !WANT.has(r.id)) continue;
     const dk = (extra) => run("node", [path.join(DEVKIT, "devkit.mjs"), "component", "--recipe", r.dir, "--target", lock.target, "--base", lockFile, ...extra], { stdio: ["ignore", "pipe", "inherit"] });
     let version;
     try { version = /COMPONENT_VERSION=(\S+)/.exec(dk(["--dry"]))[1]; }
